@@ -15,3 +15,7 @@ Hors du périmètre : perturbations, GUI, optimisation des performances. On vise
 - Ce qui m'a bloqué :   comment tester « pointe vers le centre » (produit vectoriel et produit scalaire), et le piège du
                         assert None.
 - Prochaine étape :     coder rk4_step et le tester sur y' = −y (issue RK4).
+
+## 2026-12-20 – Session 3
+Dans RK4, il y a atol et rtol : atol est la tolérance absolue, rtol la tolérance relative :
+écart <= atol + rtol * abs(valeur attendue)
