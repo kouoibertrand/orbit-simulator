@@ -37,3 +37,27 @@ def test_propagate_exponential_decay_at_t1():
     expected_y_t1 = np.exp(-h*n_steps)
 
     assert np.allclose(y[-1], expected_y_t1, atol=0, rtol=1e-6)
+
+
+def test_rk4_convergence_order():
+    def derivative(t, y):
+        return -y
+
+    error_list = []
+    h_list = [0.2, 0.1, 0.05, 0.025, 0.0125]
+
+    t0 = 0
+    tf = 1
+
+    y0 = np.array([1.0])
+
+    for h in h_list:
+        n_steps = round((tf-t0)/h)
+        _, y = propagate(derivative, t0, y0, h, n_steps)
+        error = np.abs(y[-1, 0]-np.exp(-tf))
+        error_list.append(error)
+
+    coefficients = np.polyfit(np.log(h_list), np.log(error_list), 1)
+    slope = coefficients[0]
+
+    assert 3.9 < slope < 4.1
