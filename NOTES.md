@@ -19,3 +19,12 @@ Hors du périmètre : perturbations, GUI, optimisation des performances. On vise
 ## 2026-12-20 – Session 3
 Dans RK4, il y a atol et rtol : atol est la tolérance absolue, rtol la tolérance relative :
 écart <= atol + rtol * abs(valeur attendue)
+
+## 2026-12-22 – Session 4
+Prochaine étape : Etude de convergence: scripts/convergence_rk.py, test_rk4_convergence_order (closes #2)
+
+## 2026-12-24 – Session 5
+propagate renvoie n_steps + 1 états car il y a l'état initial + n_steps étapes.
+La pente en log-log renvoie l'ordre de la méthode. On trouve 4.05 (légèrement supérieur à 4) parce qu'il y a un résidu d'erreur  plus conséquent quand h augmente.
+Le poids cassé montre que l'on peut converger, mais vers la mauvaise valeur.
+Prochaine étape : une orbite circulaire à 400 km avec RK4.
