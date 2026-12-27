@@ -28,3 +28,13 @@ propagate renvoie n_steps + 1 états car il y a l'état initial + n_steps étape
 La pente en log-log renvoie l'ordre de la méthode. On trouve 4.05 (légèrement supérieur à 4) parce qu'il y a un résidu d'erreur  plus conséquent quand h augmente.
 Le poids cassé montre que l'on peut converger, mais vers la mauvaise valeur.
 Prochaine étape : une orbite circulaire à 400 km avec RK4.
+
+## 2026-12-27 – Session 6
+- Ce que j'ai fait :    test_circular_orbit_radius_constant : orbite circulaire à 400 km,
+                        10 tours, pas de 10 s (5554 pas).
+- Ce que j'ai appris :  le rayon ne varie que de 5,6 mm, alors que j'avais prédit un écart
+                        de l'ordre du kilomètre. À chaque pas, le satellite n'avance que de
+                        0,65° (0,011 rad) : sa trajectoire change très peu pendant un pas,
+                        donc RK4 l'approche très bien. Un pas se juge par rapport à la
+                        durée du phénomène.
+- Prochaine étape :     test_circular_orbit_period, puis refaire le calcul avec h = 100 s.
