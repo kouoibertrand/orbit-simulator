@@ -38,3 +38,16 @@ Prochaine étape : une orbite circulaire à 400 km avec RK4.
                         donc RK4 l'approche très bien. Un pas se juge par rapport à la
                         durée du phénomène.
 - Prochaine étape :     test_circular_orbit_period, puis refaire le calcul avec h = 100 s.
+
+## 2026-12-28 – Session 7
+- Ce que j'ai fait :    test_circular_orbit_period : après une période, le satellite
+                        revient à 1,7 cm de son point de départ (555 pas).
+                        Sur 10 tours : 26 cm (j'avais prédit plus de 17 cm).
+- Ce que j'ai appris :  h = T / n_steps permet de s'arrêter exactement à T. Avec 555 pas
+                        de 10 s, il manquerait 3,6 s, soit environ 28 km.
+                        Pour vérifier le retour, il faut la distance entre les deux
+                        points : le rayon est le même partout sur un cercle.
+                        L'orbite perd un peu d'énergie, donc sa taille diminue, donc la
+                        durée d'un tour diminue, donc le satellite arrive plus tôt.
+                        L'écart grandit plus vite que le nombre de tours.
+- Prochaine étape :     énergie et moment cinétique sur 100 tours.
