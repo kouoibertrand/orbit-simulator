@@ -1,5 +1,3 @@
-import pytest
-
 import numpy as np
 
 from orbit_sim.dynamics import two_body_derivative
